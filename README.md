@@ -11,20 +11,16 @@ The `claude/` files here are the **Windows-ready** variants: rtk hook/permission
 the Mac-only `entertech` marketplace + its `elasticsearch-logs` plugin removed, and the
 statusline disabled (see note below).
 
-## Install on Windows (PowerShell)
+## Install on Windows
 
 ```powershell
 git clone https://github.com/pupupue/dotfiles.git $env:USERPROFILE\dotfiles
 cd $env:USERPROFILE\dotfiles
-
-# Claude config
-New-Item -ItemType Directory -Force $env:USERPROFILE\.claude | Out-Null
-Copy-Item -Recurse -Force claude\* $env:USERPROFILE\.claude\
-
-# Neovim config
-New-Item -ItemType Directory -Force $env:LOCALAPPDATA\nvim | Out-Null
-Copy-Item -Recurse -Force nvim\*  $env:LOCALAPPDATA\nvim\
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
+
+`install.ps1` backs up any existing config, then copies `claude/` -> `%USERPROFILE%\.claude\`
+and `nvim/` -> `%LOCALAPPDATA%\nvim\`. (Or hand it to Claude: "Read HANDOFF.md and do it.")
 
 Then launch `nvim` once — LazyVim will bootstrap and install plugins pinned by
 `lazy-lock.json`. Mason will install LSP servers/tools as Windows binaries on first use.
